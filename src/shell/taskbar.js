@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 /**
  * BrowserOS — Taskbar
  * src/shell/taskbar.js
@@ -96,7 +97,7 @@ export class Taskbar {
     btn.dataset.appId = app.id;
     btn.title  = app.name;
     btn.innerHTML = `
-      <span>${app.icon || app.emoji || '⚡'}</span>
+      <span>${iconMarkup(app.icon || app.emoji, 24)}</span>
       <span class="wm-tb-label">${app.name}</span>
     `;
 
@@ -234,7 +235,7 @@ export class Taskbar {
 
     windows.forEach(win => {
       const title = win.el.querySelector('.wm-titlebar-title')?.textContent || win.title || 'App';
-      const icon = win.el.querySelector('.wm-titlebar-icon')?.textContent || win.icon || '🪟';
+      const icon = win.icon || '🪟';
       const card = document.createElement('button');
       card.type = 'button';
       card.title = 'Switch to ' + title;
@@ -244,14 +245,14 @@ export class Taskbar {
       const titlebar = document.createElement('div');
       titlebar.style.cssText = 'height:20px;display:flex;align-items:center;gap:5px;padding:0 7px;background:var(--wm-titlebar);color:var(--wm-titlebar-txt);font-size:10px;overflow:hidden';
       const miniIcon = document.createElement('span');
-      miniIcon.textContent = icon;
+      miniIcon.innerHTML = iconMarkup(icon, 16);
       const miniTitle = document.createElement('span');
       miniTitle.textContent = title;
       miniTitle.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
       titlebar.append(miniIcon, miniTitle);
       const previewBody = document.createElement('div');
       previewBody.style.cssText = 'flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--wm-bg),var(--wm-hover));font-size:28px';
-      previewBody.textContent = icon;
+      previewBody.innerHTML = iconMarkup(icon, 40);
       miniature.append(titlebar, previewBody);
       const caption = document.createElement('div');
       caption.textContent = title + (win.state.minimized ? ' · Minimized' : '');

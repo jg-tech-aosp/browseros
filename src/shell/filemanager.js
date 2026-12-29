@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 import { isImageFile } from './imageviewer.js';
 import { filesWidget } from './widgets.js';
 import { styleNativeApp } from '../ui/native-layout.js';
@@ -192,7 +193,7 @@ export function registerFileManager({ wm, fs, db, launcher, kernel, settings, fi
                   if (app.icon && app.icon.startsWith('data:')) {
                     iconEl.innerHTML = '<img src="' + app.icon + '" style="width:30px;height:30px;border-radius:4px;object-fit:cover">';
                   } else {
-                    iconEl.textContent = app.emoji || '⚡';
+                    iconEl.innerHTML = iconMarkup(app.emoji, 30);
                   }
                 }
                 if (labelEl) labelEl.textContent = app.name;
@@ -390,7 +391,7 @@ export function registerFileManager({ wm, fs, db, launcher, kernel, settings, fi
           if (app.icon && app.icon.startsWith('data:')) {
             iconEl.innerHTML = '<img src="' + app.icon + '" style="width:30px;height:30px;border-radius:4px;object-fit:cover">';
           } else {
-            iconEl.textContent = app.emoji || '⚡';
+            iconEl.innerHTML = iconMarkup(app.emoji, 30);
           }
 
           const labelEl = document.createElement('div');

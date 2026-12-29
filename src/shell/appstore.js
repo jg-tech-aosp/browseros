@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 import { createStorageId, confirmPermissionGrant } from '../apps/launcher.js';
 
 /**
@@ -91,7 +92,7 @@ export function registerAppStore({ wm, fs, db, launcher }) {
           const topRow = document.createElement('div');
           topRow.style.cssText = 'display:flex;align-items:center;gap:10px';
           topRow.innerHTML = `
-            <span style="font-size:28px">${app.icon || app.emoji || '⚡'}</span>
+            <span style="font-size:28px">${iconMarkup(app.icon || app.emoji, 28)}</span>
             <div>
               <div style="font-size:14px;font-weight:bold;color:var(--wm-text)">${app.name}</div>
               <div style="font-size:11px;color:var(--wm-text-dim)">v${app.version || '1.0'} by ${app.author || 'unknown'}</div>

@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 /**
  * BrowserOS — Start Menu
  * src/shell/startmenu.js
@@ -435,11 +436,7 @@ export class StartMenu {
 
     const iconEl = document.createElement('div');
     iconEl.style.cssText = 'width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:24px;border-radius:8px;background:var(--wm-control-bg)';
-    if (icon && icon.startsWith('data:')) {
-      iconEl.innerHTML = `<img src="${icon}" style="width:28px;height:28px;border-radius:4px;object-fit:cover">`;
-    } else {
-      iconEl.textContent = icon || '⚡';
-    }
+    iconEl.innerHTML = iconMarkup(icon, 28);
 
     const labelEl = document.createElement('div');
     labelEl.style.cssText = 'font-size:11px;color:var(--wm-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%';
@@ -460,11 +457,7 @@ export class StartMenu {
 
     const iconEl = document.createElement('div');
     iconEl.style.cssText = 'width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0';
-    if (icon && icon.startsWith('data:')) {
-      iconEl.innerHTML = `<img src="${icon}" style="width:28px;height:28px;border-radius:4px;object-fit:cover">`;
-    } else {
-      iconEl.textContent = icon;
-    }
+    iconEl.innerHTML = iconMarkup(icon, 28);
 
     const text = document.createElement('div');
     text.style.cssText = 'flex:1;overflow:hidden';

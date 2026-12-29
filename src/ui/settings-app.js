@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 import { OS_VERSION, BOS_API_VERSION } from '../version.js';
 
 /**
@@ -651,7 +652,7 @@ export function registerSettingsApp({ wm, settings, kernel, db, fs }) {
         img.src = app.icon; img.style.cssText = 'width:28px;height:28px;border-radius:4px';
         icon.appendChild(img);
       } else {
-        icon.textContent = app.emoji || '⚡';
+        icon.innerHTML = iconMarkup(app.emoji, 28);
       }
 
       var info = document.createElement('div');

@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 /**
  * BrowserOS — Global Search
  * src/shell/search.js
@@ -207,14 +208,7 @@ export class Search {
       iconEl.style.cssText = 'width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0';
 
       // App icon might be a dataURL image
-      if (result.icon && result.icon.startsWith('data:')) {
-        const img = document.createElement('img');
-        img.src = result.icon;
-        img.style.cssText = 'width:28px;height:28px;border-radius:6px;object-fit:cover';
-        iconEl.appendChild(img);
-      } else {
-        iconEl.textContent = result.icon || '📄';
-      }
+      iconEl.innerHTML = iconMarkup(result.icon || '📄', 26);
 
       const textEl = document.createElement('div');
       textEl.style.cssText = 'flex:1;overflow:hidden';

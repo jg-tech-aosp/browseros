@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 import { isImageFile } from './imageviewer.js';
 
 /**
@@ -227,9 +228,7 @@ export class Desktop {
       padding:6px; border-radius:6px; transition:background 0.15s;
     `;
 
-    const iconHtml = icon && icon.startsWith('data:')
-      ? `<img src="${icon}" style="width:36px;height:36px;border-radius:6px;object-fit:cover;display:block;margin:0 auto">`
-      : `<span style="font-size:36px;display:block">${icon}</span>`;
+    const iconHtml = iconMarkup(icon, 36);
 
     el.innerHTML = `
       ${iconHtml}

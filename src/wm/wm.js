@@ -1,3 +1,4 @@
+import { iconMarkup } from '../ui/app-icons.js';
 /**
  * BrowserOS — Window Manager
  * src/wm/wm.js
@@ -492,7 +493,7 @@ export class WindowManager {
 
     el.innerHTML = `
       <div class="wm-titlebar" id="wm-tb-${instanceId}">
-        <span class="wm-titlebar-icon">${icon || '🪟'}</span>
+        <span class="wm-titlebar-icon">${iconMarkup(icon || '🪟', 20)}</span>
         <span class="wm-titlebar-title" id="wm-title-${instanceId}">${title || 'App'}</span>
         <div class="wm-titlebar-btns">
           <button class="wm-btn wm-btn-min"   title="Minimize">─</button>
@@ -654,14 +655,7 @@ export class WindowManager {
       button.setAttribute('aria-pressed', String(index === this._switcherIndex));
       const icon = document.createElement('span');
       icon.className = 'wm-switcher-icon';
-      if (typeof win.icon === 'string' && win.icon.startsWith('data:image/')) {
-        const image = document.createElement('img');
-        image.src = win.icon;
-        image.alt = '';
-        icon.appendChild(image);
-      } else {
-        icon.textContent = win.icon || '🪟';
-      }
+      icon.innerHTML = iconMarkup(win.icon || '🪟', 28);
       const title = document.createElement('span');
       title.className = 'wm-switcher-title';
       title.textContent = win.title || 'App';
@@ -960,7 +954,9 @@ export class WindowManager {
 
   setWindowIcon(instanceId, icon) {
     const tb = document.getElementById(`wm-tb-${instanceId}`);
-    if (tb) tb.querySelector('.wm-titlebar-icon').textContent = icon;
+    if (tb) tb.querySelector('.wm-titlebar-icon').innerHTML = iconMarkup(icon, 20);
+    const win = this._windows.get(instanceId);
+    if (win) win.icon = icon;
   }
 
   setWindowProgress(instanceId, value) {
@@ -1012,7 +1008,7 @@ export class WindowManager {
     const ghost = document.createElement('div');
     ghost.id = 'bos-drag-ghost';
     ghost.style.cssText = 'position:fixed;pointer-events:none;z-index:99999;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0.85;transform:translate(-50%,-50%)';
-    ghost.innerHTML = '<span style="font-size:28px">' + (icon || '📄') + '</span>' +
+    ghost.innerHTML = '<span style="font-size:28px">' + iconMarkup(icon || '📄', 28) + '</span>' +
       '<span style="font-size:11px;color:#fff;text-shadow:0 1px 3px #000;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:4px">' + (name || '') + '</span>';
     document.body.appendChild(ghost);
     this._dragState = { path, name, instanceId };
@@ -1103,7 +1099,7 @@ export class WindowManager {
     btn.dataset.instanceId = instanceId;
     if (appId) btn.dataset.appId = appId;
     btn.innerHTML = `
-      <span>${icon || '🪟'}</span>
+      <span>${iconMarkup(icon || '🪟', 24)}</span>
       <span class="wm-tb-label">${title || 'App'}</span>
       <span class="wm-running-dot"></span>
     `;
