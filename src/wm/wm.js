@@ -1,4 +1,4 @@
-import { iconMarkup } from '../ui/app-icons.js';
+import { iconMarkup, applyIconPreferences } from '../ui/app-icons.js';
 /**
  * BrowserOS — Window Manager
  * src/wm/wm.js
@@ -1381,8 +1381,9 @@ export class WindowManager {
     }
   }
 
-  applyTheme({ accent, font, darkMode, wallpaper, transparency, themeId, clearIce, glassBlur, glassTint, glassMagnification }) {
+  applyTheme({ accent, font, darkMode, wallpaper, transparency, themeId, clearIce, glassBlur, glassTint, glassMagnification, iconPack, iconShape, iconColorMode, paletteTint }) {
     const r = document.documentElement;
+    applyIconPreferences({ iconPack, iconShape, iconColorMode });
     if (accent)    r.style.setProperty('--wm-accent', accent);
     if (font)      r.style.setProperty('--wm-font',   font);
     if (wallpaper) {
@@ -1409,7 +1410,7 @@ export class WindowManager {
       }
     }
     if (darkMode !== undefined) {
-      this.applyGlassPreferences({ themeId, darkMode, transparency, clearIce, glassBlur, glassTint, glassMagnification });
+      this.applyGlassPreferences({ themeId, darkMode, transparency, clearIce, glassBlur, glassTint, glassMagnification, accent, paletteTint });
       r.style.colorScheme = darkMode ? 'dark' : 'light';
     }
   }

@@ -41,9 +41,19 @@ export const WALLPAPERS = [
   { label: 'Arctic', val: THEMES.find(theme => theme.id === 'arctic').wallpaper },
 ];
 
-export function themeColors(themeId = DEFAULT_THEME.id, darkMode = true) {
+function tintHex(base, accent, amount) {
+  if (!/^#[0-9a-f]{6}$/i.test(base) || !/^#[0-9a-f]{6}$/i.test(accent)) return base;
+  const channel = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+  return '#' + [1,3,5].map(i => Math.round(channel(base, i) * (1 - amount) + channel(accent, i) * amount).toString(16).padStart(2, '0')).join('');
+}
+
+export function themeColors(themeId = DEFAULT_THEME.id, darkMode = true, accent, paletteTint = false) {
   const theme = THEMES.find(item => item.id === themeId) || DEFAULT_THEME;
-  const [bg, titlebar, text, textDim, hover, taskbar, panel] = theme[darkMode ? 'dark' : 'light'];
+  let [bg, titlebar, text, textDim, hover, taskbar, panel] = theme[darkMode ? 'dark' : 'light'];
+  if (paletteTint) {
+    bg = tintHex(bg, accent, .10); titlebar = tintHex(titlebar, accent, .17);
+    hover = tintHex(hover, accent, .20); taskbar = tintHex(taskbar, accent, .13); panel = tintHex(panel, accent, .14);
+  }
   return { bg, titlebar, text, textDim, hover, taskbar, panel, border: darkMode ? '#516174' : '#b6bcc7' };
 }
 
@@ -52,8 +62,8 @@ function translucent(hex, alpha) {
   return 'rgba(' + [0, 2, 4].map(i => parseInt(value.slice(i, i + 2), 16)).join(',') + ',' + alpha + ')';
 }
 
-export function themeVariables({ themeId, darkMode = true, transparency = true, clearIce = true, glassBlur = 16, glassTint = 44 }) {
-  const colors = themeColors(themeId, darkMode);
+export function themeVariables({ themeId, darkMode = true, transparency = true, clearIce = true, glassBlur = 16, glassTint = 44, accent, paletteTint = false }) {
+  const colors = themeColors(themeId, darkMode, accent, paletteTint);
   const glass = transparency !== false;
   return {
     '--wm-bg': colors.bg,

@@ -21,6 +21,10 @@ const DEFAULTS = {
   glassMagnification: true,
   glassBlur: 16,
   glassTint: 44,
+  iconPack: 'tabler',
+  iconShape: 'squircle',
+  iconColorMode: 'app',
+  paletteTint: false,
   showClock:  true,
   interfaceScale: 100,
   reduceMotion: false,
@@ -63,7 +67,11 @@ export class Settings {
   getTheme() {
     return {
       themeId: this._cache.themeId,
-      colors: themeColors(this._cache.themeId, this._cache.darkMode),
+      colors: themeColors(this._cache.themeId, this._cache.darkMode, this._cache.accent, this._cache.paletteTint),
+      iconPack: this._cache.iconPack,
+      iconShape: this._cache.iconShape,
+      iconColorMode: this._cache.iconColorMode,
+      paletteTint: this._cache.paletteTint,
       accent:    this._cache.accent,
       wallpaper: resolveWallpaper(this._cache.wallpaper, this._cache.darkMode),
       font:      this._cache.font,

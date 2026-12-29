@@ -1,3 +1,4 @@
+import { extractWallpaperAccent } from './wallpaper-palette.js';
 import { iconMarkup } from '../ui/app-icons.js';
 import { OS_VERSION, BOS_API_VERSION } from '../version.js';
 
@@ -216,7 +217,7 @@ export function registerSettingsApp({ wm, settings, kernel, db, fs }) {
       card.onclick = async function() {
         themeGrid.querySelectorAll('button').forEach(function(button) { button.disabled = true; });
         try {
-          await settings.setMany({ themeId: preset.id, accent: preset.accent, wallpaper: preset.wallpaper, darkMode: preset.darkMode, transparency: true });
+          await settings.setMany({ themeId: preset.id, accent: preset.accent, wallpaper: preset.wallpaper, darkMode: preset.darkMode, transparency: true, paletteTint: false });
           var scroll = main.scrollTop;
           main.replaceChildren();
           renderAppearance(main);
@@ -247,6 +248,56 @@ export function registerSettingsApp({ wm, settings, kernel, db, fs }) {
     });
     accentRow.appendChild(swatches);
     main.appendChild(accentRow);
+
+    // App icons and coordinated surface colors
+    const iconHeading = document.createElement('h3');
+    iconHeading.textContent = 'App icons';
+    iconHeading.style.cssText = 'margin:18px 0 8px;color:var(--wm-text)';
+    main.appendChild(iconHeading);
+
+    function iconSelect(label, description, key, choices) {
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', label);
+      select.style.cssText = 'padding:7px;border-radius:8px;background:var(--wm-panel-bg);color:var(--wm-text);border:1px solid var(--wm-control-border)';
+      choices.forEach(function(choice) {
+        const option = document.createElement('option');
+        option.value = choice[0]; option.textContent = choice[1]; select.appendChild(option);
+      });
+      select.value = settings.get(key);
+      select.onchange = async function() { await settings.set(key, select.value); };
+      main.appendChild(row(label, description, select));
+    }
+    const packPreview = document.createElement('div');
+    packPreview.style.cssText = 'display:flex;gap:8px;margin:6px 0 12px;align-items:center';
+    packPreview.innerHTML = ['📁','🌐','⚙️','🎵','🎨'].map(function(icon) { return iconMarkup(icon, 34); }).join('');
+    main.appendChild(packPreview);
+    iconSelect('Icon pack', 'Symbols used throughout the desktop', 'iconPack',
+      [['tabler','Tabler'],['lucide','Lucide'],['phosphor','Phosphor']]);
+    iconSelect('Icon shape', 'Shape of app icon backgrounds', 'iconShape',
+      [['squircle','Squircle'],['rounded','Rounded square'],['circle','Circle'],['square','Square']]);
+    iconSelect('Icon colors', 'Choose how app backgrounds are colored', 'iconColorMode',
+      [['app','Per-app colors'],['theme','Theme colors'],['mono','Monochrome'],['transparent','Transparent']]);
+
+    const customAccent = document.createElement('input');
+    customAccent.type = 'color'; customAccent.value = theme.accent || '#1979ac';
+    customAccent.setAttribute('aria-label', 'Custom accent color');
+    customAccent.onchange = async function() { await settings.set('accent', customAccent.value); };
+    main.appendChild(row('Custom accent', 'Choose any color for highlights', customAccent));
+    const tint = toggle(!!theme.paletteTint, async function(value) { await settings.set('paletteTint', value); });
+    main.appendChild(row('Tint system surfaces', 'Apply the accent to window, menu and taskbar colors', tint));
+    const extract = document.createElement('button');
+    extract.type = 'button'; extract.textContent = 'Extract colors';
+    extract.onclick = async function() {
+      extract.disabled = true;
+      try {
+        const accent = await extractWallpaperAccent();
+        await settings.setMany({ accent, paletteTint: true, iconColorMode: 'theme' });
+        const scroll = main.scrollTop;
+        main.replaceChildren(); renderAppearance(main); main.scrollTop = scroll;
+      } catch (_) { wm.notify('Could not read wallpaper colors'); }
+      finally { extract.disabled = false; }
+    };
+    main.appendChild(row('Wallpaper palette', 'Use colors sampled from the current wallpaper', extract));
 
     // Wallpapers
     var wpLabel = document.createElement('div');
