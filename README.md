@@ -2,12 +2,13 @@
 
 **Your desktop, in a browser tab.** Open apps, make things, organize your files, and make the desktop your own.
 
-[Main site](https://jg-tech-aosp.github.io/browseros/) · [What’s new in 3.0.1](docs/release-3.0.1.md)
+[Main site](https://jg-tech-aosp.github.io/browseros/) · [Icon Feature Drop 3.1.0](docs/release-3.1.0.md)
 
 ![BrowserOS logo](assets/browseros3logo.png)
 
 ## A little desktop with a lot to do
 
+- **Choose your icons and colors.** Pick Tabler, Lucide or Phosphor, customize icon shapes and backgrounds, and tint system surfaces with a custom or wallpaper-derived accent.
 - **Make it yours with Clear Ice.** Choose light or dark, adjust the glass blur and tint, pick a matching wallpaper, or use a picture already in your BrowserOS files. Add desktop widgets for supported native apps.
 - **Find your flow.** Snap windows into halves or quarters, switch apps from the keyboard, and return to a window through taskbar previews. Running apps share their pinned buttons.
 - **Keep your files in order.** Import files, drag them between folders and the Desktop, choose default apps with Open with, and recover deleted items from Recycle Bin.
@@ -42,7 +43,7 @@ First-run profiles are local personalization, not online accounts or password-pr
 
 ## Apps and browser limits
 
-BrowserOS 3.0.1 provides **BOS API 2.5**. Existing `.beep` apps targeting BOS 2.0 remain supported; an app’s manifest declares its minimum API requirement.
+BrowserOS 3.1.0 provides **BOS API 2.5**. Existing `.beep` apps targeting BOS 2.0 remain supported; an app’s manifest declares its minimum API requirement.
 
 Native tools are part of the desktop. Calculator, Markdown Viewer and Info are bundled `.beep` apps; additional packages come from the App Store. Installable apps run in sandboxed frames, declare supported file types, and request specific permissions. Review those requests before granting access.
 

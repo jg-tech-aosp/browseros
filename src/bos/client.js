@@ -170,7 +170,7 @@
     // Synchronous — data is available from boot payload, no postMessage needed.
 
     os: {
-      version: () => _bootData?.version  ?? '3.0.1',
+      version: () => _bootData?.version  ?? '3.1.0',
       theme:   () => _bootData?.theme    ?? {},
       env:     () => _bootData?.env      ?? {},
       args:    () => _bootData?.args     ?? {},
